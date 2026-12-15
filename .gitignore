@@ -1,0 +1,5 @@
+geckodriver*.log
+selenium-screenshot*.png
+log.html
+output.xml
+report.html
