@@ -5,6 +5,8 @@ Library             SeleniumLibrary
 *** Variables ***
 ${BROWSER}     ff
 ${LOGIN URL}     http://localhost:8080
+${ADMIN EMAIL}      admin@admin.com
+${ADMIN PASSWORD}      admin
 ${ID INPUT}     //*[@id="email"]
 ${PASSWORD INPUT}     //*[@id="password"]
 ${CONNECTION BUTTON}     css=button.login-button
@@ -12,18 +14,18 @@ ${HOME CONTENT ID}     accueil-page
 ${ERROR ID}     connexion-erreur
 
 *** Test Cases ***
-Connexion_reussi
+01_Connexion_reussi
     [Teardown]    Close Browser
     Open Browser     ${LOGIN URL}     ${BROWSER}
     Maximize Browser Window
     Click Element     ${ID INPUT}
-    Input Text     name=email     admin@admin.com
+    Input Text     name=email     ${ADMIN EMAIL}
     Click Element     ${PASSWORD INPUT}
-    Input Text     name=password     admin
+    Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
     Wait Until Element Contains    ${HOME CONTENT ID}    home    timeout=1s
 
-Identifiant_inexistant
+02_Identifiant_inexistant
     [Teardown]    Close Browser
     Open Browser     ${LOGIN URL}     ${BROWSER}
     Maximize Browser Window
@@ -34,12 +36,12 @@ Identifiant_inexistant
     Click Button    ${CONNECTION BUTTON}
     Wait Until Element Contains    ${ERROR ID}    Email ou mot de passe incorrect    timeout=1s
 
-Mot_de_passe_incorrect
+03_Mot_de_passe_incorrect
     [Teardown]    Close Browser
     Open Browser     ${LOGIN URL}     ${BROWSER}
     Maximize Browser Window
     Click Element     ${ID INPUT}
-    Input Text     name=email     admin@admin.com
+    Input Text     name=email     ${ADMIN EMAIL}
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     toto
     Click Button    ${CONNECTION BUTTON}
