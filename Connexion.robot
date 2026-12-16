@@ -8,11 +8,12 @@ ${LOGIN URL}     http://localhost:8080
 ${ID INPUT}     //*[@id="email"]
 ${PASSWORD INPUT}     //*[@id="password"]
 ${CONNECTION BUTTON}     css=button.login-button
-${HOME CONTENT}     css=main div
-${ERROR ID}     css=.login-card p
+${HOME CONTENT ID}     accueil-page
+${ERROR ID}     connexion-erreur
 
 *** Test Cases ***
 Connexion_reussi
+    [Teardown]    Close Browser
     Open Browser     ${LOGIN URL}     ${BROWSER}
     Maximize Browser Window
     Click Element     ${ID INPUT}
@@ -20,10 +21,10 @@ Connexion_reussi
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     admin
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Contains    ${HOME CONTENT}    home    timeout=1s
-    Close Browser
+    Wait Until Element Contains    ${HOME CONTENT ID}    home    timeout=1s
 
 Identifiant_inexistant
+    [Teardown]    Close Browser
     Open Browser     ${LOGIN URL}     ${BROWSER}
     Maximize Browser Window
     Click Element     ${ID INPUT}
@@ -32,9 +33,9 @@ Identifiant_inexistant
     Input Text     name=password     toto
     Click Button    ${CONNECTION BUTTON}
     Wait Until Element Contains    ${ERROR ID}    Email ou mot de passe incorrect    timeout=1s
-    Close Browser
 
 Mot_de_passe_incorrect
+    [Teardown]    Close Browser
     Open Browser     ${LOGIN URL}     ${BROWSER}
     Maximize Browser Window
     Click Element     ${ID INPUT}
@@ -43,4 +44,3 @@ Mot_de_passe_incorrect
     Input Text     name=password     toto
     Click Button    ${CONNECTION BUTTON}
     Wait Until Element Contains    ${ERROR ID}    Email ou mot de passe incorrect    timeout=1s
-    Close Browser
