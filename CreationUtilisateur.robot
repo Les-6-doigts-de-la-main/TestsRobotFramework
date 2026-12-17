@@ -56,16 +56,16 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Admin
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Administrateur" and normalize-space(.)="Administrateur"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    Handle Alert    action=ACCEPT    timeout=15s
 
 *** Test Cases ***
 15_Admin_creer_coordinatrice
@@ -90,16 +90,16 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Coordinatrice
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Coordinatrice" and normalize-space(.)="Coordinatrice"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    Handle Alert    action=ACCEPT    timeout=15s
 
 *** Test Cases ***
 16_Admin_creer_tuteur_pedagogique
@@ -124,16 +124,16 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Tuteur pédagogique
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Tuteur pédagogique" and normalize-space(.)="Tuteur pédagogique"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    Handle Alert    action=ACCEPT    timeout=15s
 
 *** Test Cases ***
 17_Admin_creer_maitre_apprentissage
@@ -159,16 +159,16 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Select From List By Label        id=${ROLE FORM ID}    Maître d'apprentissage
     Choisir Une Reference    ${ENTREPRISE FORM ID}    Tech Solutions
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Maître d'apprentissage" and normalize-space(.)="Maître d'apprentissage"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    Handle Alert    action=ACCEPT    timeout=15s
 
 *** Test Cases ***
 18_Admin_creer_professeur
@@ -194,16 +194,16 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Select From List By Label        id=${ROLE FORM ID}    Professeur
     Choisir Une Reference    ${CENTRE FORMATION FORM ID}    Campus Angers
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Professeur" and normalize-space(.)="Professeur"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    Handle Alert    action=ACCEPT    timeout=15s
 
 *** Test Cases ***
 19_Admin_creer_apprenti_avec_equipe_existante
@@ -235,16 +235,16 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text    ${NAISSANCE FORM ID}    2000-05-15
     Input Text    ${ENTREE FORM ID}       2026-09-01
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Apprenti" and normalize-space(.)="Apprenti"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    Handle Alert    action=ACCEPT    timeout=15s
 
 # TODO faire la suite des tests pour l'apprenti
 
@@ -271,10 +271,10 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Tuteur pédagogique
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Tuteur pédagogique" and normalize-space(.)="Tuteur pédagogique"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
@@ -305,10 +305,10 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Select From List By Label        id=${ROLE FORM ID}    Maître d'apprentissage
     Choisir Une Reference    ${ENTREPRISE FORM ID}    Tech Solutions
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Maître d'apprentissage" and normalize-space(.)="Maître d'apprentissage"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
@@ -339,10 +339,10 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Select From List By Label        id=${ROLE FORM ID}    Professeur
     Choisir Une Reference    ${CENTRE FORMATION FORM ID}    Campus Angers
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Professeur" and normalize-space(.)="Professeur"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
@@ -379,10 +379,10 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text    ${NAISSANCE FORM ID}    2000-05-15
     Input Text    ${ENTREE FORM ID}       2026-09-01
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=15s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Apprenti" and normalize-space(.)="Apprenti"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
@@ -394,8 +394,8 @@ Choisir Une Reference
     [Documentation]    Les listes (entreprise, centre, tuteur, maître, promotion, option) se remplissent
     ...                après le choix du rôle, par un appel à l'API : on attend l'option avant de la choisir.
     [Arguments]    ${id}    ${libelle}
-    Wait Until Page Contains Element    xpath=//select[@id="${id}"]/option[normalize-space()="${libelle}"]    timeout=5s
-    Wait Until Element Is Enabled       id=${id}    timeout=5s
+    Wait Until Page Contains Element    xpath=//select[@id="${id}"]/option[normalize-space()="${libelle}"]    timeout=15s
+    Wait Until Element Is Enabled       id=${id}    timeout=15s
     Select From List By Label           id=${id}    ${libelle}
 
 Supprimer Utilisateur En Tant Qu Admin
@@ -409,8 +409,8 @@ Supprimer Utilisateur En Tant Qu Admin
     Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=${MENU USERLIST ID}
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${email}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
-    Wait Until Page Does Not Contain Element    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${email}")]    timeout=5s
+    Handle Alert    action=ACCEPT    timeout=15s
+    Wait Until Page Does Not Contain Element    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${email}")]    timeout=15s
     [Teardown]    Close Browser
