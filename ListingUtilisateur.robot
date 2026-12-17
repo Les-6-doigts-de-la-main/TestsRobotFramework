@@ -15,6 +15,9 @@ ${CONNECTION BUTTON}     css=button.login-button
 ${MENU USERLIST ID}     menu-lien-userlist
 ${PREMIERE LIGNE TABLEAU USER ID}     utilisateur-ligne-1
 ${BARRE RECHERCHE USER ID}     site-search
+${FILTRE ROLE ID}       role
+${FILTRE PROMO ID}      promotion
+${FILTRE JOURNAL ID}        journal
 
 *** Test Cases ***
 04_Admin_consulter_liste_utilisateur
@@ -64,3 +67,102 @@ ${BARRE RECHERCHE USER ID}     site-search
     Should Be True    ${nb_lignes_totales} > 0
     Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
 
+*** Test Cases ***
+07_Admin_rechercher_utilisateur
+    [Teardown]    Close Browser
+    Open Browser     ${LOGIN URL}     ${BROWSER}
+    Maximize Browser Window
+    Click Element     ${ID INPUT}
+    Input Text     name=email     ${ADMIN EMAIL}
+    Click Element     ${PASSWORD INPUT}
+    Input Text     name=password     ${ADMIN PASSWORD}
+    Click Button    ${CONNECTION BUTTON}
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Click Link    id=menu-lien-userlist
+    Wait Until Element Is Visible    id=${BARRE RECHERCHE USER ID}    timeout=5s
+    Click Element     ${BARRE RECHERCHE USER ID}
+    Input Text     ${BARRE RECHERCHE USER ID}     apprenti
+    ${nb_lignes_totales}=      Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr
+    ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Apprenti"]]
+    Should Be True    ${nb_lignes_totales} > 0
+    Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+
+*** Test Cases ***
+08_Coordinatrice_filtrer_utilisateur_plusieurs_criteres
+    [Teardown]    Close Browser
+    Open Browser     ${LOGIN URL}     ${BROWSER}
+    Maximize Browser Window
+    Click Element     ${ID INPUT}
+    Input Text     name=email     ${COORDINATRICE EMAIL}
+    Click Element     ${PASSWORD INPUT}
+    Input Text     name=password     ${COORDINATRICE PASSWORD}
+    Click Button    ${CONNECTION BUTTON}
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Click Link    id=menu-lien-userlist
+
+    # Filtre par roles
+    Wait Until Element Is Visible    id=${FILTRE ROLE ID}    timeout=5s
+    Select From List By Label        id=${FILTRE ROLE ID}    Apprenti
+    ${nb_lignes_totales}=      Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr
+    ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Apprenti"]]
+    Should Be True    ${nb_lignes_totales} > 0
+    Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+    Select From List By Label        id=${FILTRE ROLE ID}    Tous les rôles
+    
+    # Filtre par promotion
+    Wait Until Element Is Visible    id=${FILTRE PROMO ID}    timeout=5s
+    Select From List By Label        id=${FILTRE PROMO ID}    Promotion Ingénieur 2026
+    ${nb_lignes_totales}=      Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr
+    ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Promotion Ingénieur 2026"]]
+    Should Be True    ${nb_lignes_totales} > 0
+    Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+    Select From List By Label        id=${FILTRE PROMO ID}    Toutes les promotions
+
+    # Filtre statut de journal
+    Wait Until Element Is Visible    id=${FILTRE JOURNAL ID}    timeout=5s
+    Select From List By Label        id=${FILTRE JOURNAL ID}    Actif
+    ${nb_lignes_totales}=      Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr
+    ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Actif"]]
+    Should Be True    ${nb_lignes_totales} > 0
+    Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+    Select From List By Label        id=${FILTRE JOURNAL ID}    Tous les statuts du journal
+
+*** Test Cases ***
+09_Admin_filtrer_utilisateur_plusieurs_criteres
+    [Teardown]    Close Browser
+    Open Browser     ${LOGIN URL}     ${BROWSER}
+    Maximize Browser Window
+    Click Element     ${ID INPUT}
+    Input Text     name=email     ${ADMIN EMAIL}
+    Click Element     ${PASSWORD INPUT}
+    Input Text     name=password     ${ADMIN PASSWORD}
+    Click Button    ${CONNECTION BUTTON}
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Click Link    id=menu-lien-userlist
+
+    # Filtre par roles
+    Wait Until Element Is Visible    id=${FILTRE ROLE ID}    timeout=5s
+    Select From List By Label        id=${FILTRE ROLE ID}    Apprenti
+    ${nb_lignes_totales}=      Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr
+    ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Apprenti"]]
+    Should Be True    ${nb_lignes_totales} > 0
+    Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+    Select From List By Label        id=${FILTRE ROLE ID}    Tous les rôles
+    
+    # Filtre par promotion
+    Wait Until Element Is Visible    id=${FILTRE PROMO ID}    timeout=5s
+    Select From List By Label        id=${FILTRE PROMO ID}    Promotion Ingénieur 2026
+    ${nb_lignes_totales}=      Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr
+    ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Promotion Ingénieur 2026"]]
+    Should Be True    ${nb_lignes_totales} > 0
+    Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+    Select From List By Label        id=${FILTRE PROMO ID}    Toutes les promotions
+
+    # Filtre statut de journal
+    Wait Until Element Is Visible    id=${FILTRE JOURNAL ID}    timeout=5s
+    Select From List By Label        id=${FILTRE JOURNAL ID}    Actif
+    ${nb_lignes_totales}=      Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr
+    ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Actif"]]
+    Should Be True    ${nb_lignes_totales} > 0
+    Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+    Select From List By Label        id=${FILTRE JOURNAL ID}    Tous les statuts du journal
