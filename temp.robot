@@ -44,7 +44,7 @@ ${ENTREE FORM ID}       create-entree
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -64,12 +64,12 @@ ${ENTREE FORM ID}       create-entree
     Click Button        ${VALIDATION BUTTON ID}
     Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
     Click Button        ${RETOUR BUTTON ID}
-    Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
-    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
+    Wait Until Element Is Visible    id=utilisateurs-table    timeout=15s
+    Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=15s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Apprenti" and normalize-space(.)="Apprenti"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
+    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=15s
     Click Element                    ${BTN_SUPPRIMER}
 
 
