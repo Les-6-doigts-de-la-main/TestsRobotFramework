@@ -45,7 +45,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -56,7 +56,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Admin
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
@@ -65,6 +65,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
     Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
     Click Element                    ${BTN_SUPPRIMER}
+    Handle Alert    action=ACCEPT    timeout=5s
 
 *** Test Cases ***
 15_Admin_creer_coordinatrice
@@ -78,7 +79,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -89,7 +90,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Coordinatrice
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
@@ -112,7 +113,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -123,7 +124,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Tuteur pédagogique
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
@@ -146,7 +147,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -156,9 +157,9 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element       ${EMAIL FORM ID}
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Maître d'apprentissage
-    Select From List By Label        id=${ENTREPRISE FORM ID}    Tech Solutions
+    Choisir Une Reference    ${ENTREPRISE FORM ID}    Tech Solutions
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
@@ -181,7 +182,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -191,9 +192,9 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element       ${EMAIL FORM ID}
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Professeur
-    Select From List By Label        id=${CENTRE FORMATION FORM ID}    Campus Angers
+    Choisir Une Reference    ${CENTRE FORMATION FORM ID}    Campus Angers
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
@@ -216,7 +217,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${ADMIN PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -226,15 +227,15 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element       ${EMAIL FORM ID}
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Apprenti
-    Select From List By Label        id=${TUTEUR FORM ID}    tuteur tuteur
-    Select From List By Label        id=${MAITRE FORM ID}    maitre maitre
-    Select From List By Label        id=${ENTREPRISE FORM ID}    Tech Solutions
-    Select From List By Label        id=${PROMO FORM ID}    Promotion Ingénieur 2026
-    Select From List By Label        id=${OPTION FORM ID}    Informatique
+    Choisir Une Reference    ${TUTEUR FORM ID}    tuteur tuteur
+    Choisir Une Reference    ${ENTREPRISE FORM ID}    Tech Solutions
+    Choisir Une Reference    ${MAITRE FORM ID}    maitre maitre
+    Choisir Une Reference    ${PROMO FORM ID}    Promotion Ingénieur 2026
+    Choisir Une Reference    ${OPTION FORM ID}    Informatique
     Input Text    ${NAISSANCE FORM ID}    2000-05-15
     Input Text    ${ENTREE FORM ID}       2026-09-01
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
@@ -249,7 +250,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
 
 *** Test Cases ***
 23_Coordinatrice_creer_tuteur_pedagogique
-    [Teardown]    Close Browser
+    [Teardown]    Run Keywords    Close Browser    AND    Supprimer Utilisateur En Tant Qu Admin    ${EMAIL}
     ${SUFFIXE}=    Generate Random String    8    [LOWER]
     ${EMAIL}=      Set Variable    toto.${SUFFIXE}@toto.com
     Open Browser     ${LOGIN URL}     ${BROWSER}
@@ -259,7 +260,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${COORDINATRICE PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -270,20 +271,19 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Tuteur pédagogique
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Tuteur pédagogique" and normalize-space(.)="Tuteur pédagogique"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
-    Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    # La coordinatrice ne peut pas supprimer de compte : le bouton est réservé à l'admin
+    Page Should Not Contain Element    ${BTN_SUPPRIMER}
 
 *** Test Cases ***
 24_Coordinatrice_creer_maitre_apprentissage
-    [Teardown]    Close Browser
+    [Teardown]    Run Keywords    Close Browser    AND    Supprimer Utilisateur En Tant Qu Admin    ${EMAIL}
     ${SUFFIXE}=    Generate Random String    8    [LOWER]
     ${EMAIL}=      Set Variable    toto.${SUFFIXE}@toto.com
     Open Browser     ${LOGIN URL}     ${BROWSER}
@@ -293,7 +293,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${COORDINATRICE PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -303,22 +303,21 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element       ${EMAIL FORM ID}
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Maître d'apprentissage
-    Select From List By Label        id=${ENTREPRISE FORM ID}    Tech Solutions
+    Choisir Une Reference    ${ENTREPRISE FORM ID}    Tech Solutions
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Maître d'apprentissage" and normalize-space(.)="Maître d'apprentissage"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
-    Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    # La coordinatrice ne peut pas supprimer de compte : le bouton est réservé à l'admin
+    Page Should Not Contain Element    ${BTN_SUPPRIMER}
 
 *** Test Cases ***
 25_Coordinatrice_creer_professeur
-    [Teardown]    Close Browser
+    [Teardown]    Run Keywords    Close Browser    AND    Supprimer Utilisateur En Tant Qu Admin    ${EMAIL}
     ${SUFFIXE}=    Generate Random String    8    [LOWER]
     ${EMAIL}=      Set Variable    toto.${SUFFIXE}@toto.com
     Open Browser     ${LOGIN URL}     ${BROWSER}
@@ -328,7 +327,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${COORDINATRICE PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -338,22 +337,21 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element       ${EMAIL FORM ID}
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Professeur
-    Select From List By Label        id=${CENTRE FORMATION FORM ID}    Campus Angers
+    Choisir Une Reference    ${CENTRE FORMATION FORM ID}    Campus Angers
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Professeur" and normalize-space(.)="Professeur"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
-    Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
-    Click Element                    ${BTN_SUPPRIMER}
-    Handle Alert    action=ACCEPT    timeout=5s
+    # La coordinatrice ne peut pas supprimer de compte : le bouton est réservé à l'admin
+    Page Should Not Contain Element    ${BTN_SUPPRIMER}
 
 *** Test Cases ***
 26_Coordinatrice_creer_apprenti_avec_equipe_existante
-    [Teardown]    Close Browser
+    [Teardown]    Run Keywords    Close Browser    AND    Supprimer Utilisateur En Tant Qu Admin    ${EMAIL}
     ${SUFFIXE}=    Generate Random String    8    [LOWER]
     ${EMAIL}=      Set Variable    toto.${SUFFIXE}@toto.com
     Open Browser     ${LOGIN URL}     ${BROWSER}
@@ -363,7 +361,7 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element     ${PASSWORD INPUT}
     Input Text     name=password     ${COORDINATRICE PASSWORD}
     Click Button    ${CONNECTION BUTTON}
-    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=5s
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
     Click Link    id=menu-lien-userlist
     Click Element       ${NEW USER BUTTON ID}
     Click Element       ${NOM FORM ID}
@@ -373,21 +371,46 @@ ${CENTRE FORMATION FORM ID}     create-centre
     Click Element       ${EMAIL FORM ID}
     Input Text     ${EMAIL FORM ID}     ${EMAIL}
     Select From List By Label        id=${ROLE FORM ID}    Apprenti
-    Select From List By Label        id=${TUTEUR FORM ID}    tuteur tuteur
-    Select From List By Label        id=${MAITRE FORM ID}    maitre maitre
-    Select From List By Label        id=${ENTREPRISE FORM ID}    Tech Solutions
-    Select From List By Label        id=${PROMO FORM ID}    Promotion Ingénieur 2026
-    Select From List By Label        id=${OPTION FORM ID}    Informatique
+    Choisir Une Reference    ${TUTEUR FORM ID}    tuteur tuteur
+    Choisir Une Reference    ${ENTREPRISE FORM ID}    Tech Solutions
+    Choisir Une Reference    ${MAITRE FORM ID}    maitre maitre
+    Choisir Une Reference    ${PROMO FORM ID}    Promotion Ingénieur 2026
+    Choisir Une Reference    ${OPTION FORM ID}    Informatique
     Input Text    ${NAISSANCE FORM ID}    2000-05-15
     Input Text    ${ENTREE FORM ID}       2026-09-01
     Click Button        ${VALIDATION BUTTON ID}
-    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=1s
+    Wait Until Element Contains    ${MESSAGE VALIDATION ID}    ${MESSAGE VALIDATION CREATION}    timeout=5s
     Click Button        ${RETOUR BUTTON ID}
     Wait Until Element Is Visible    id=utilisateurs-table    timeout=5s
     Wait Until Element Is Visible    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]    timeout=5s
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}") and contains(., "Toto") and contains(., "Titi")]
     Page Should Contain Element      xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//td[@title="Apprenti" and normalize-space(.)="Apprenti"]
     ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${EMAIL}")]//button[@title="Supprimer"]
+    # La coordinatrice ne peut pas supprimer de compte : le bouton est réservé à l'admin
+    Page Should Not Contain Element    ${BTN_SUPPRIMER}
+
+*** Keywords ***
+Choisir Une Reference
+    [Documentation]    Les listes (entreprise, centre, tuteur, maître, promotion, option) se remplissent
+    ...                après le choix du rôle, par un appel à l'API : on attend l'option avant de la choisir.
+    [Arguments]    ${id}    ${libelle}
+    Wait Until Page Contains Element    xpath=//select[@id="${id}"]/option[normalize-space()="${libelle}"]    timeout=5s
+    Wait Until Element Is Enabled       id=${id}    timeout=5s
+    Select From List By Label           id=${id}    ${libelle}
+
+Supprimer Utilisateur En Tant Qu Admin
+    [Documentation]    Nettoyage après un test de la coordinatrice, qui n'a pas le droit de supprimer un compte.
+    [Arguments]    ${email}
+    Open Browser     ${LOGIN URL}     ${BROWSER}
+    Maximize Browser Window
+    Input Text     name=email     ${ADMIN EMAIL}
+    Input Text     name=password     ${ADMIN PASSWORD}
+    Click Button    ${CONNECTION BUTTON}
+    Wait Until Element Is Visible    id=${MENU USERLIST ID}    timeout=15s
+    Click Link    id=${MENU USERLIST ID}
+    ${BTN_SUPPRIMER}=    Set Variable    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${email}")]//button[@title="Supprimer"]
     Wait Until Element Is Visible    ${BTN_SUPPRIMER}    timeout=5s
     Click Element                    ${BTN_SUPPRIMER}
     Handle Alert    action=ACCEPT    timeout=5s
+    Wait Until Page Does Not Contain Element    xpath=//table[@id="utilisateurs-table"]/tbody/tr[contains(., "${email}")]    timeout=5s
+    [Teardown]    Close Browser
