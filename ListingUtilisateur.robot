@@ -63,3 +63,4 @@ ${BARRE RECHERCHE USER ID}     site-search
     ${nb_lignes_apprentis}=    Get Element Count    xpath=//table[@id="utilisateurs-table"]/tbody/tr[.//td[@title="Apprenti"]]
     Should Be True    ${nb_lignes_totales} > 0
     Should Be Equal As Integers    ${nb_lignes_totales}    ${nb_lignes_apprentis}
+
